@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BRUTAL KILL | PROPRIEDADE DE SR.JJ TXT</title>
+    <style>
+        /* ESTILO GERAL HACKER */
+        body { 
+            margin: 0; padding: 0; background: #000; 
+            color: #ff0000; font-family: 'Arial Black', sans-serif; 
+            overflow: hidden; height: 100vh; 
+        }
+
+        /* NOME DO DONO PULSANDO (ANTI-ROUBO) */
+        .owner-glow {
+            color: #ff0000;
+            text-shadow: 0 0 10px #f00, 0 0 20px #f00, 0 0 40px #f00;
+            animation: pulse 1.5s infinite;
+            text-transform: uppercase;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* TELA DE LOGIN */
+        #login-page {
+            position: fixed; width: 100%; height: 100%; 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://Capa_FF_Fundo_Escuro'); 
+            background-size: cover; display: flex; align-items: center; justify-content: center; z-index: 10000;
+        }
+
+        .login-card {
+            background: rgba(0, 0, 0, 0.9); border: 3px solid #ff0000; 
+            padding: 40px; text-align: center; border-radius: 20px; 
+            width: 300px; box-shadow: 0 0 50px #f00;
+        }
+
+        /* INPUT COM DIGITOS VERMELHOS */
+        input[type="password"] {
+            width: 90%; padding: 15px; margin: 20px 0;
+            background: #111; border: 2px solid #ff0000;
+            color: #ff0000; font-size: 1.5rem; text-align: center;
+            border-radius: 10px; outline: none; box-shadow: inset 0 0 10px #f00;
+        }
+
+        /* PAINEL FLUTUANTE */
+        #floating-icon {
+            display: none; position: fixed; top: 100px; left: 10px;
+            width: 65px; height: 65px; background: #ff0000;
+            border-radius: 50%; border: 3px solid #fff; z-index: 9999;
+            box-shadow: 0 0 30px #f00; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 35px;
+        }
+
+        /* MOD MENU */
+        #mod-menu {
+            display: none; position: fixed; top: 50px; left: 10px;
+            width: 300px; background: rgba(5, 5, 5, 0.98);
+            border: 3px solid #ff0000; border-radius: 15px; z-index: 9998;
+        }
+
+        .menu-header { 
+            background: #ff0000; color: #000; padding: 12px; 
+            font-weight: bold; text-align: center; font-size: 16px;
+        }
+
+        .menu-body { height: 350px; overflow-y: auto; padding: 15px; position: relative; }
+        
+        /* MARCA D'ÁGUA FUNDO DO MENU */
+        .watermark {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 40px; color: rgba(255, 0, 0, 0.1); white-space: nowrap; pointer-events: none;
+        }
+
+        .func-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #333; }
+
+        /* SWITCH REALISTA */
+        .switch { position: relative; width: 45px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #222; transition: .4s; border-radius: 24px; border: 1px solid #ff0000; }
+        input:checked + .slider { background-color: #ff0000; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .footer { 
+            background: #ff0000; padding: 10px; text-align: center; 
+            font-weight: bold; color: #000; font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="santa-fe" loop>
+        <source src="https://www.myinstants.com/media/sounds/montagem-santa-fe.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-page">
+        <div class="login-card">
+            <h1 class="owner-glow">SR.JJ TXT</h1>
+            <h2 style="font-size: 14px; margin: 0; color: #fff;">PROPRIETÁRIO DO BRUTAL KILL</h2>
+            <hr style="border: 1px solid #ff0000; margin: 20px 0;">
+            <p style="font-size: 12px;">LOGIN DE ACESSO EXCLUSIVO</p>
+            <input type="password" id="key" placeholder="••••••">
+            <button onclick="liberar()" style="width:100%; padding:15px; background:#ff0000; color:#000; border:none; font-weight:bold; font-size: 16px; cursor:pointer; border-radius: 10px;">INJETAR AGORA</button>
+        </div>
+    </div>
+
+    <div id="floating-icon" onclick="toggle()">💀</div>
+
+    <div id="mod-menu">
+        <div class="menu-header">
+            <span>BRUTAL KILL V6</span>
+            <span onclick="toggle()" style="cursor:pointer; border: 1px solid #000; padding: 0 5px;">HIDE</span>
+        </div>
+        <div class="menu-body">
+            <div class="watermark">SR.JJ TXT</div>
+            
+            <div class="func-box">
+                <span style="font-size: 13px;">AUTO HEADSHOT (CAPA)</span>
+                <label class="switch"><input type="checkbox" onchange="msg('CAPA ATIVADA')"><span class="slider"></span></label>
+            </div>
+            <div class="func-box">
+                <span style="font-size: 13px;">MIRA FIXA (AIMBOT)</span>
+                <label class="switch"><input type="checkbox" onchange="msg('AIMBOT ATIVADO')"><span class="slider"></span></label>
+            </div>
+            <div class="func-box">
+                <span style="font-size: 13px;">ANTENA HEAD 100%</span>
+                <label class="switch"><input type="checkbox" onchange="msg('ANTENA ON')"><span class="slider"></span></label>
+            </div>
+            <div class="func-box">
+                <span style="font-size: 13px;">VOAR NO MAPA (FLY)</span>
+                <label class="switch"><input type="checkbox" onchange="msg('FLY HACK ON')"><span class="slider"></span></label>
+            </div>
+            <div class="func-box">
+                <span style="font-size: 13px;">SPEED HACK x100</span>
+                <label class="switch"><input type="checkbox" onchange="msg('SPEED x100')"><span class="slider"></span></label>
+            </div>
+            <div class="func-box">
+                <span style="font-size: 13px;">WALLHACK (PAREDE)</span>
+                <label class="switch"><input type="checkbox" onchange="msg('WALLHACK ON')"><span class="slider"></span></label>
+            </div>
+            <div class="func-box">
+                <span style="font-size: 13px;">REMOVER GRAMA/ÁRVORES</span>
+                <label class="switch"><input type="checkbox" onchange="msg('CLEAN WORLD')"><span class="slider"></span></label>
+            </div>
+        </div>
+        <div class="footer">
+            OFICIAL: SR.JJ TXT 🏆
+        </div>
+    </div>
+
+    <script>
+        function liberar() {
+            var k = document.getElementById('key').value;
+            var music = document.getElementById('santa-fe');
+
+            if(k === "007") {
+                // Toca a Santa Fé
+                music.play().catch(() => { alert("Clique na tela para tocar a música!"); });
+
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('floating-icon').style.display = 'flex';
+                alert("SCRIPTS INJETADOS COM SUCESSO!\nPROPRIEDADE DE SR.JJ TXT");
+            } else {
+                alert("ACESSO NEGADO! KEY INVÁLIDA.");
+            }
+        }
+
+        function toggle() {
+            var m = document.getElementById('mod-menu');
+            m.style.display = (m.style.display === "block") ? "none" : "block";
+        }
+
+        function msg(t) {
+            console.log(t + " - By Sr.JJ");
+        }
+
+        // Sistema para arrastar o ícone no Redmi 9
+        var icon = document.getElementById("floating-icon");
+        icon.addEventListener("touchmove", function(e) {
+            var touch = e.targetTouches[0];
+            icon.style.left = (touch.pageX - 30) + 'px';
+            icon.style.top = (touch.pageY - 30) + 'px';
+            e.preventDefault();
+        }, false);
+    </script>
+</body>
+</html>
